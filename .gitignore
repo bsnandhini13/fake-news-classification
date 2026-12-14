@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local data and trained artifacts
+data/*
+!data/README.md
+models/*
+!models/.gitkeep
+reports/*
+!reports/.gitkeep
+*.db
+*.sqlite3
+
+# Frontend dependencies/build (added in a later phase)
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+

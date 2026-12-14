@@ -1,0 +1,29 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      TRUTHLENS_DATABASE_URL: sqlite:////app/data/truthlens.db
+      TRUTHLENS_MODEL_PATH: /app/models/truthlens_model.joblib
+      TRUTHLENS_METRICS_PATH: /app/reports/model_comparison.json
+      TRUTHLENS_FRONTEND_ORIGINS: http://localhost:5173
+    volumes:
+      - truthlens-data:/app/data
+      - ./models:/app/models:ro
+      - ./reports:/app/reports:ro
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+volumes:
+  truthlens-data:
+
